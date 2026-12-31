@@ -15,6 +15,7 @@ const first = {
     apk('kids-guardian-child-9.0.0-arm64.apk', 20127466, 'c9'),
     apk('card-notifier-9.0.0.apk', 803012, 'n9'),
     apk('meeting-recorder-9.0.0.apk', 900000, 'm9'),
+    apk('intraoral-photo-9.0.0.apk', 900000, 'i9'),
   ],
 }
 const NOW = '2030-02-01T20:00:00Z' // 한국은 2월 2일
@@ -28,6 +29,7 @@ test('올라온 앱의 링크·판·날짜·크기·지문만 바꾸고, 다시 
   assert.match(html, /download\/t\/kids-guardian-child-9\.0\.0-arm64\.apk">아이 앱 APK <span class="meta">안드로이드 · v9\.0\.0 · 2030-01-01 · 19MB</)
   assert.match(html, /data-sha="card-notifier">n9</)
   assert.match(html, /data-sha="meeting-recorder">m9</)
+  assert.match(html, /data-sha="intraoral-photo">i9</)
   assert.match(html, /v9\.0\.0 · 2030-01-01 · 0\.8MB</)
   assert.match(html, /마지막 갱신: 2030-02-02/)
   assert.equal(updatePage(html, [parentOnly, first], '2031-01-01T00:00:00Z').html, html)
